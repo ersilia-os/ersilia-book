@@ -34,6 +34,7 @@
     * [Model Hub maintenance](ersilia-model-hub/developer-docs/maintenance/model-hub-maintenance.md)
     * [Maintenance process](ersilia-model-hub/developer-docs/maintenance/maintenance-process.md)
     * [Maintenance skills](ersilia-model-hub/developer-docs/maintenance/maintenance-skills.md)
+  * [Semantic versioning](ersilia-model-hub/developer-docs/semantic-versioning.md)
 
 ## 💊 Chemistry tools
 
