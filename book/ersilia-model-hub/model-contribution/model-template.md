@@ -10,7 +10,7 @@ eosXXXX/
 ├── install.yml           # dependencies
 ├── README.md             # generated automatically, don't edit
 ├── LICENSE
-├── access.json           # only if folders are stored with eosvc
+├── access.json           # folders stored with eosvc: always fit
 └── model/
     ├── checkpoints/      # model weights and other model data
     └── framework/
@@ -22,7 +22,8 @@ eosXXXX/
         ├── examples/
         │   ├── run_input.csv
         │   └── run_output.csv
-        └── fit/          # training code and data, if any
+        └── fit/          # stored with eosvc
+            └── training_data/  # the training data and its licence
 ```
 
 ## How a model repository is created
@@ -197,7 +198,7 @@ These rules apply to every model repository:
 
 1. Weights that the model loads at inference go in `model/checkpoints/`, not in `model/framework/code/`. Update the paths in the code to match.
 2. If every file in `model/checkpoints/` is smaller than 100 MiB (104,857,600 bytes, GitHub's file size limit), commit the folder to Git. If any file is 100 MiB or larger, store the whole folder in S3 with [eosvc](../developer-docs/data-storage/ersilia-version-control.md) instead.
-3. Store `model/framework/fit/` with eosvc as soon as it holds training code or data, whatever its size.
+3. Store `model/framework/fit/` with eosvc, whatever its size. Every model has at least its [training data record](#training-data) there, and any training code goes there too.
 4. Don't use Git LFS, and don't add a `.gitattributes` file with LFS rules.
 5. The model must not download weights at run time, for example from Hugging Face, Google Drive, or Zenodo. Download them once, put them in `model/checkpoints/`, and load them from there.
 
@@ -205,7 +206,7 @@ These rules apply to every model repository:
 Uploading to eosvc requires AWS credentials. If you're an external contributor, an Ersilia maintainer will help you with this step.
 {% endhint %}
 
-To store a folder with eosvc, list it in an `access.json` file at the root of the repository, add it to `.gitignore`, and upload it. This example is for a model with both folders on eosvc. List only the folders you store with eosvc:
+To store a folder with eosvc, list it in an `access.json` file at the root of the repository, add it to `.gitignore`, and upload it. This example is for a model with both folders on eosvc. `fit` is always listed; list `checkpoints` only if you store it with eosvc:
 
 {% code title="access.json" %}
 ```json
@@ -218,6 +219,9 @@ To store a folder with eosvc, list it in an `access.json` file at the root of th
 
 {% code title=".gitignore" %}
 ```
+# eosvc local bookkeeping (access policy lock)
+.eosvc/
+
 #eosvc managed
 model/checkpoints/*
 model/framework/fit/*
@@ -226,11 +230,48 @@ model/framework/fit/*
 
 ```bash
 eosvc upload --path checkpoints
-eosvc upload --path fit
+eosvc upload --path fit/training_data
 ```
+
+Upload `fit/src` and `fit/data` the same way if the model includes training code.
 
 {% hint style="danger" %}
 Upload only the folders that go to eosvc, one at a time. Never run `eosvc upload --path .`. Leaving a folder out of `access.json` doesn't stop eosvc: it treats the folder as public, and the CI's `eosvc download --path .` replaces the Git copy with any copy in S3. Never keep the same files in both Git and S3. If you committed a folder before moving it to eosvc, untrack it with `git rm -r --cached model/checkpoints` (or `model/framework/fit`).
 {% endhint %}
 
-If neither folder goes to eosvc, the repository doesn't need an `access.json` file. A model without a training step keeps the template's `model/framework/fit/` skeleton (a `README.md` file and empty `data`, `results`, and `src` folders) in Git, and doesn't list `fit` in `access.json` or `.gitignore`.
+If `model/checkpoints/` stays in Git, `access.json` lists only `fit`, and `.gitignore` leaves out the `model/checkpoints/*` line.
+
+## Training data
+
+Every model keeps a record of the data it was trained on in `model/framework/fit/training_data/`, stored with eosvc. The record says what the data is and under which licence, or why there is none. A model with no training step, such as a descriptor calculator, also has a record, which says so.
+
+| File | When | Content |
+|---|---|---|
+| `README.md` | always | the record, in plain words: data, licence, files, caveats and the decisions taken |
+| `training_data.json` | always | the facts the record is built from |
+| `<output>.csv` | Annotation, data stored | the training data of one output column, with two columns, `smiles` and `value` |
+| `<name>.csv` | Representation or Sampling, data stored | the library or sample the model was fitted on or draws from |
+| `manifest.csv` | any data stored | one row per data file: number of rows, source and licence |
+| `coverage.csv` | Annotation | one row per output column: its file, or why it has none |
+| `provenance.csv` | Representation or Sampling | one row per dataset the model depends on, stored or not |
+
+Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold. For an Annotation model, store the training split; name any test set in the README, so nobody takes it for training data. For a Representation or Sampling model, store the data specific to the model, and record a public dataset, such as ChEMBL or GuacaMol, as a link with its version and size.
+
+The README gives the record one status:
+
+| Status | Meaning |
+|---|---|
+| `extracted` | the training data is stored |
+| `partial` | some data is stored, the rest is recorded without a file |
+| `pointers_only` | public datasets recorded as links; nothing stored |
+| `no_training_set` | the model is rule-based or deterministic; nothing was fitted |
+| `unreleased` | the model was fitted on data the authors never published |
+| `confidential` | the owner of the data withholds it |
+| `shape_mismatch` | the model's task isn't one value per molecule |
+
+The licence recorded is the licence of the **data**, never the licence of the model's code. Data keeps the terms of the database it comes from, even when it was downloaded from a GitHub repository under another licence: ChEMBL data is `CC-BY-SA-3.0`. Each licence comes with the address where it was read. If no terms can be found, record `NOASSERTION`, which means that nothing could be established, not that reuse is allowed.
+
+The folder goes to the public bucket (`"fit": "public"`), including non-commercial data and data with no licence found, which are flagged in the pull request. It goes to the private bucket only if it stores proprietary data or confidential data from a partner. Proprietary data that is already public, for example in `model/checkpoints/`, stays public, and the record says why.
+
+The [`/model-incorporation-code`](https://github.com/ersilia-os/ersilia-skills/tree/main/skills/model-incorporation-code) skill builds, checks and uploads the record. Its [training-data reference](https://github.com/ersilia-os/ersilia-skills/blob/main/skills/model-incorporation-code/references/training-data.md) has the detailed rules and examples.
+

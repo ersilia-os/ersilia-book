@@ -25,7 +25,7 @@ pip install "ersilia[test]"
 * Optionally, [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) with the `ersilia-skills` repository set up, if you want to use the skills. See [Claude at Ersilia](../../agentic-ai/ersilia-skills.md).
 
 {% hint style="info" %}
-If the model's checkpoints include a file of 100 MiB or more, or if you include training code or data, those files are stored in S3 with `eosvc`, which requires AWS credentials. External contributors don't have these, so an Ersilia maintainer will help you with this step. Mention it in your model request. See [Checkpoints and storage](model-template.md#checkpoints-and-storage).
+Every model stores a record of its training data in S3 with `eosvc`, and so do checkpoints that include a file of 100 MiB or more. `eosvc` requires AWS credentials. External contributors don't have these, so an Ersilia maintainer will help you with the upload. Mention it in your model request. See [Checkpoints and storage](model-template.md#checkpoints-and-storage) and [Training data](model-template.md#training-data).
 {% endhint %}
 
 ## Choose a model
@@ -81,6 +81,23 @@ Skill: `/model-incorporation-code` copies the checkpoints, adapts `main.py` and 
 {% endstep %}
 
 {% step %}
+#### Record the training data
+
+Every model keeps a record of the data it was trained on in `model/framework/fit/training_data/`, stored with eosvc. The record holds the training data and its licence, or explains why there is none, for example because the model is a deterministic calculation or the authors never released their data. It lets anyone check what a model has learned from and whether they may reuse that data.
+
+What the record contains depends on the model type:
+
+* **Annotation**: one file per output column of `run_columns.csv`, named after the column, with two columns, `smiles` and `value`. Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold.
+* **Representation** and **Sampling**: one entry per dataset the model depends on, such as the corpus it was pretrained on, the library it searches or the fragments it uses. Data specific to the model is stored; a public dataset, such as ChEMBL or GuacaMol, is recorded as a link with its version and size.
+
+Record the licence of the **data**, not the licence of the model's code. Data keeps the terms of the database it comes from: ChEMBL data is `CC-BY-SA-3.0` even when it sits in a repository under the MIT license. If no licence can be found, record `NOASSERTION` rather than a guess. Non-commercial data and data without a licence are stored too, and are flagged for the reviewer.
+
+The record goes to the public bucket, unless it stores proprietary data or confidential data from a partner, which go to the private one. See [Training data](model-template.md#training-data) for the files and the rules.
+
+Skill: `/model-incorporation-code` does this as its last phase. It finds the data, writes the record and uploads it, and asks you to confirm each decision: the data, which file trains which output, the licence, the bucket and the upload. Its [training-data reference](https://github.com/ersilia-os/ersilia-skills/blob/main/skills/model-incorporation-code/references/training-data.md) has the detailed rules, which you also follow if you work manually.
+{% endstep %}
+
+{% step %}
 #### Test the model
 
 Test the model the way Ersilia will run it in the Hub. From the `ersilia` environment you created in [Before you begin](#before-you-begin), run:
@@ -121,7 +138,7 @@ Skill: `/model-optimization` finds out which packages the model really uses when
 {% step %}
 #### Open the pull request
 
-Commit your work to your fork and open a pull request to the `main` branch of the model's repository. Stage only the files that belong to the model, not the test report or other generated files, and don't put `[skip ci]` or similar in a commit message, because GitHub would then skip the checks. In the description, link the model request with `Refs ersilia-os/ersilia#N` instead of `Closes`, and say what you tested, reproduced and optimized, and what you didn't.
+Commit your work to your fork and open a pull request to the `main` branch of the model's repository. Stage only the files that belong to the model, not the test report or other generated files, and don't put `[skip ci]` or similar in a commit message, because GitHub would then skip the checks. In the description, link the model request with `Refs ersilia-os/ersilia#N` instead of `Closes`, and say what you tested, reproduced and optimized, and what you didn't. Also mention any flag on the training data, such as a non-commercial licence or data with no licence found.
 
 Two automated checks run on every pull request: the same test you ran in the Test step, and a check that the pull request has a version label. A new model always takes `semver:major`; an Ersilia maintainer adds the label if you can't, see [Model versioning](model-versioning.md). Make sure both pass. An Ersilia maintainer then reviews the pull request and merges it.
 
@@ -168,6 +185,8 @@ hades_score,float,high,Probability that the molecule resembles an approved oral 
 ```
 
 The direction is `high` because a higher score means a closer resemblance to an approved oral drug. The dependencies are pinned to exact versions because a new version of a library can change the results without any error.
+
+**Record the training data.** `/model-incorporation-code` found the authors' training table in the HADES repository: 8,106 molecules, of which 1,488 are approved oral drugs (label `1`) and the rest are non-drugs from ChEMBL, ZINC and GDB (label `0`). It stored them as `hades_score.csv`, named after the output column. The repository is under the MIT license, but part of the data comes from ChEMBL, so the licence of the data is `MIT AND CC-BY-SA-3.0`. A note in the record says the released model was trained on 6,484 of these rows, the authors' training split. Everything is public, so the record went to the public bucket.
 
 **Test the model.** `/ersilia-model-test` runs `ersilia test --shallow`, which runs the model on the example molecules and checks the files, the metadata and the consistency of the outputs. `/model-fixing` applies the fixes if a check fails. For HADES, every check passed.
 

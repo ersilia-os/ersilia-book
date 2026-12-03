@@ -68,13 +68,16 @@ List the folders that eosvc manages in `access.json`, with their access level, a
 
 {% code title=".gitignore" %}
 ```
+# eosvc local bookkeeping (access policy lock)
+.eosvc/
+
 #eosvc managed
 model/checkpoints/*
 model/framework/fit/*
 ```
 {% endcode %}
 
-List only the folders you store with eosvc. For the rules on which folders belong in S3, see [Checkpoints and storage](../../model-contribution/model-template.md#checkpoints-and-storage).
+List only the folders you store with eosvc. Every model stores `fit`, because it holds the model's [training data record](../../model-contribution/model-template.md#training-data). For the rules on which folders belong in S3, see [Checkpoints and storage](../../model-contribution/model-template.md#checkpoints-and-storage).
 
 {% hint style="warning" %}
 * A folder missing from `access.json` is treated as public.
