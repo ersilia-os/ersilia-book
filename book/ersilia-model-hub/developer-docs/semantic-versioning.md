@@ -55,5 +55,5 @@ The Git tag, the GitHub release name and `[project].version` in `pyproject.toml`
 * Documentation, README and CI changes that ship in a release.
 
 {% hint style="danger" %}
-Do not abuse major versioning. Oftentimes, during package development, important changes are introduced before a package is _widely_ used. If the package is very recent and it has not been announced yet, refrain from bumping to a major version.&#x20;
+Do not abuse major versioning. Develop models thoughtfully before release. Every major version of a model should be _correct_.&#x20;
 {% endhint %}
