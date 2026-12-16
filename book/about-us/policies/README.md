@@ -23,7 +23,7 @@ If you experience or witness anything that goes against our policies, please rep
 
 ### Concerns about leadership or trustees
 
-If your concern is about the Executive Director, the Programs & Partnership Manager or a trustee, contact Anna Homs, our independent trustee, at \[email]. You can also report it to the trustees who are not involved or through the anonymous form. Your identity will not be shared with the person concerned.
+If your concern is about the Executive Director, the Programs & Partnership Manager or a trustee, contact Anna Homs, our independent trustee. You can also report it to the trustees who are not involved or through the anonymous form. Your identity will not be shared with the person concerned.
 
 ### How we handle reports
 
