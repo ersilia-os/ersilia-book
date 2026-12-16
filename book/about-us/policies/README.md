@@ -26,9 +26,13 @@ If you experience or witness anything that goes against our policies, please rep
 * **Anonymous reporting form:** [link](https://forms.gle/n3RxFgEDqfTCc97e6). Leave your contact details only if you want us to follow up with you.
 * **At in-person workshops and events:** the on-site contact named for each event and introduced to all participants.
 
-**Concerns about leadership or trustees.** If your concern is about the Executive Director, the Programs & Partnership Manager or a trustee, contact Anna Homs, our independent trustee, at \[email]. You can also report it to the trustees who are not involved or through the anonymous form. Your identity will not be shared with the person concerned.
+##### Concerns about leadership or trustees
 
-**How we handle reports.** We take every report seriously and act promptly, impartially and fairly.
+If your concern is about the Executive Director, the Programs & Partnership Manager or a trustee, contact Anna Homs, our independent trustee, at \[email]. You can also report it to the trustees who are not involved or through the anonymous form. Your identity will not be shared with the person concerned.
+
+##### How we handle reports
+
+We take every report seriously and act promptly, impartially and fairly.
 
 * Reports are reviewed regularly by the Executive Director and the Programs & Partnership Manager, and discussed by the Board of Trustees. Anyone involved in a report takes no part in handling it.
 * The investigation is led by the Executive Director or the Programs & Partnership Manager. If either of them is involved, the independent trustee leads it instead.
@@ -36,10 +40,16 @@ If you experience or witness anything that goes against our policies, please rep
 * If no one at Ersilia can handle a complaint without a conflict of interest, a qualified outside party, such as an HR professional or lawyer, investigates it.
 * The person concerned can give their side, and we tell both people the outcome. Information is shared only with those who need it.
 
-**No retaliation.** We do not tolerate retaliation against anyone who reports a concern, supports someone who does, or takes part in an investigation. If this happens to you, report it through the same channels.
+##### No retaliation
 
-**No non-disclosure agreements.** We never ask anyone to sign a non-disclosure agreement in connection with a sexual misconduct claim.
+We do not tolerate retaliation against anyone who reports a concern, supports someone who does, or takes part in an investigation. If this happens to you, report it through the same channels.
 
-**Disclosing a relationship or a conflict of interest.** This is not a complaint. Follow the steps in the Policy on work-relevant romantic relationships and the Conflict of interest policy.
+##### No non-disclosure agreements
+
+We never ask anyone to sign a non-disclosure agreement in connection with a sexual misconduct claim.
+
+##### Disclosing a relationship or a conflict of interest
+
+This is not a complaint. Follow the steps in the Policy on work-relevant romantic relationships and the Conflict of interest policy.
 
 If any part of our policies conflicts with the law, the law applies.

@@ -1,3 +1,7 @@
+---
+hidden: true
+---
+
 # Code of conduct for events and workshops
 
 ### Purpose and scope

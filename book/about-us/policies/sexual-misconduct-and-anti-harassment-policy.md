@@ -1,3 +1,7 @@
+---
+hidden: true
+---
+
 # Sexual misconduct and anti-harassment policy
 
 ### Purpose and scope

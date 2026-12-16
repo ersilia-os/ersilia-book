@@ -1,12 +1,16 @@
+---
+hidden: true
+---
+
 # Code of conduct
 
-### Our pledge
+## Our pledge
 
 We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
 We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
 
-### Our standards
+## Our standards
 
 Examples of behavior that contributes to a positive environment for our community include:
 
@@ -26,27 +30,27 @@ Examples of unacceptable behavior include:
 * Publishing others' private information, such as a physical or email address, without their explicit permission
 * Other conduct which could reasonably be considered inappropriate in a professional setting
 
-### Scope
+## Scope
 
 This Code of Conduct applies within all community spaces, and also applies when an individual is officially representing the community in public spaces. Examples of representing our community include using an official e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. It also applies to everyone taking part in Ersilia workshops and events, online or in person, including related social activities.
 
 To report a concern, see [reporting](./#reporting) in our policies introduction.
 
-### Attribution
+## Attribution
 
 This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.0, available at [https://www.contributor-covenant.org/version/2/0/code\_of\_conduct/](https://www.contributor-covenant.org/version/2/0/code_of_conduct/).
 
-### Board Code of Conduct
+## Board Code of Conduct
 
-#### Purpose
+### Purpose
 
 This Code of Conduct establishes standards of conduct and governance practices for Ersilia's Board of Trustees (Patronat). Its purpose is to hold trustees to the same conduct standards as staff and to give leadership independent oversight. All trustees are expected to read, understand, and comply with this Code. The current trustees are Edoardo Gaude, Miquel Duran-Frigola, and Anna Homs (independent trustee).
 
-#### Conduct standards
+### Conduct standards
 
 Trustees are bound by, and commit to following, Ersilia's Code of conduct, [Sexual misconduct and anti-harassment policy](sexual-misconduct-and-anti-harassment-policy.md), [Policy on work-relevant romantic relationships](policy-on-work-relevant-romantic-relationships.md), [Conflict of interest policy](conflict-of-interest-policy.md), and [Code of conduct for events and workshops](code-of-conduct-for-events-and-workshops.md). Trustees make any disclosures required under the Policy on work-relevant romantic relationships to the rest of the Board.
 
-#### Governance practices
+### Governance practices
 
 The Board will endeavor to meet its duties and best practices and, at a minimum, will:
 
