@@ -1,7 +1,3 @@
----
-hidden: true
----
-
 # Code of conduct
 
 ### Our pledge

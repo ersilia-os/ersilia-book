@@ -1,7 +1,3 @@
----
-hidden: true
----
-
 # Conflict of interest policy
 
 ### Purpose

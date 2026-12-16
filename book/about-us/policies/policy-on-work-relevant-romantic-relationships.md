@@ -1,7 +1,3 @@
----
-hidden: true
----
-
 # Policy on work-relevant romantic relationships
 
 ### Purpose and scope
