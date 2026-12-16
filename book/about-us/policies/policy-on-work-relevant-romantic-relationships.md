@@ -19,7 +19,7 @@ All employees must disclose to the [point of contact ](policy-on-work-relevant-r
 * other employees of Ersilia;
 * external stakeholders (for example, partner organizations, funders, interns, mentees, or fellows) with whom the employee regularly interacts in their professional capacity.
 
-At minimum, the following types of relationships require disclosure or recusal where applicable to the Ersilia's activities:
+At minimum, the following types of relationships require disclosure or recusal where applicable to Ersilia's activities:
 
 1. Relationships between an employee who is a decision-maker or active stakeholder in a hiring round or internship, and an applicant, work trialist, or intern.
 2. Relationships between someone with decision-making authority over funding Ersilia provides (e.g., awarding a fellowship or a place in a training program) and the recipient of that funding (e.g., the fellow), or the leadership of a recipient organization.

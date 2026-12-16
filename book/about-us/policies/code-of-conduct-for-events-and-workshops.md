@@ -33,6 +33,6 @@ Retaliation against anyone who reports a concern or participates in the resoluti
 
 ### Other policies
 
-Ersilia's other policies, including the [Sexual misconduct and anti-harassment policy](sexual-misconduct-and-anti-harassment-policy.md), [Policy on work-relevant romantic relationships](policy-on-work-relevant-romantic-relationships.md), [Conflict of interest policy](conflict-of-interest-policy.md), and [Code of Conduct](../values-and-commitment/code-of-conduct.md) also cover participants in our workshops and events, who can use the same reporting channels. This Code of Conduct is linked in all our workshop invitations and sign-up forms
+Ersilia's other policies, including the [Sexual misconduct and anti-harassment policy](sexual-misconduct-and-anti-harassment-policy.md), [Policy on work-relevant romantic relationships](policy-on-work-relevant-romantic-relationships.md), [Conflict of interest policy](conflict-of-interest-policy.md), and [Code of Conduct](../values-and-commitment/code-of-conduct.md) also cover participants in our workshops and events, who can use the same reporting channels. This Code of Conduct is introduced in all our workshop and events.
 
 <br>
