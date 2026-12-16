@@ -32,7 +32,7 @@ Any individual who experiences or witnesses conduct they believe violates this p
 * Anonymous reporting: an anonymous online [reporting form](https://forms.gle/n3RxFgEDqfTCc97e6), published in the Policies section of the Ersilia Book and shared with all staff at onboarding, through which any individual may submit a report without identifying themselves.
 * At in-person workshops and events: the on-site contact named in each event and indicated to all the participants.
 
-Reports involving the Executive Director or the Programs & Partnership Manager, who ordinarily oversee the complaints process, must be directed to Anna Homs, independent trustee, reachable at <mark style="background-color:red;">email.</mark> Employees can report concerns about a trustee by reporting to the trustees who are not involved or through the anonymous form.
+Reports involving the Executive Director or the Programs & Partnership Manager, who ordinarily oversee the complaints process, must be directed to Anna Homs, independent trustee, reachable at <mark style="background-color:red;">email.</mark> Employees can report concerns about a trustee without revealing their identity to that trustee, by reporting to the trustees who are not involved or through the anonymous form.
 
 All reports will be taken seriously and handled promptly, impartially, and with appropriate confidentiality. A summary of all reporting channels is available in [Reporting in our Policies introduction](https://ersilia.gitbook.io/ersilia-book/about-us/policies#reporting).
 
@@ -42,7 +42,7 @@ Upon receiving a report, Ersilia will promptly initiate an investigation appropr
 
 Investigations will be conducted by the Executive Director or the Programs & Partnership Manager if none of them is involved. If they are involved, it will be conducted by the independent trustee, or by a qualified outside party where required under this Section. Investigators will gather and review relevant evidence, which may include documents, communications, and interviews with the complainant, respondent, and any witnesses. At the conclusion of an investigation, Ersilia will inform the complainant and respondent of the outcome and any resulting action, to the extent consistent with privacy obligations and applicable law.
 
-Formal complaints against the Executive Director will be brought to the Board of Trustees. Complaints against a trustee will be handled by the trustees who are not involved. Formal complaints against staff who oversee the complaints process will be brought to the Executive Director or another senior person who is not involved in the complaint. Where no one within Ersilia can handle a formal complaint without a conflict of interest, it will be investigated by a qualified outside party, such as an HR professional or lawyer.
+Formal complaints against the Executive Director will be brought to the Board of Trustees. Complaints against a trustee will be handled by the trustees who are not involved. Formal complaints against staff who oversee the complaints process will be brought to the independent trustee. Where no one within Ersilia can handle a formal complaint without a conflict of interest, it will be investigated by a qualified outside party, such as an HR professional or lawyer.
 
 ### Non-retaliation
 
@@ -65,13 +65,3 @@ Ersilia will make all employees aware of this policy during onboarding and throu
 ### Legal compliance
 
 This policy is intended to comply with all applicable local, national, and international laws. To the extent any provision of this policy conflicts with applicable law, the applicable law shall govern.
-
-<br>
-
-
-
-### Reporting
-
-To report a concern about this policy, see [Reporting](./#reporting) in our Policies introduction.
-
-<br>

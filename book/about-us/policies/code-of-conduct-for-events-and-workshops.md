@@ -4,22 +4,35 @@ hidden: true
 
 # Code of conduct for events and workshops
 
-Ersilia is committed to safe, welcoming and harassment-free events for everyone. This code applies to everyone taking part: participants, trainers, speakers, partners, volunteers and staff. It covers the sessions themselves and all related activities arranged by Ersilia, including online spaces.&#x20;
+### Purpose and scope
 
-### What is not allowed
+Ersilia is committed to providing a safe, welcoming, and harassment-free environment for all participants at our events. Most of our events are hands-on workshops and trainings, often run with partner universities and research centers, in person or online. This Code of Conduct applies to all attendees, trainers, speakers, sponsors, partners, volunteers, staff, and other participants, including in all associated social events, travel arranged by Ersilia, online spaces (such as chats and video calls), and communications. It also applies to any Ersilia office or space regularly used by people outside the organization.
 
-* Sexual misconduct of any kind, including unwelcome sexual comments, advances or physical contact
-* Harassment or discrimination based on gender, gender identity or expression, sexual orientation, race, ethnicity, nationality, religion, age, disability or any other protected characteristic
-* Intimidation, threats or stalking
-* Repeated disruption of sessions or activities
-* Photographing or recording people without their consent
+### Prohibited conduct
 
-### Other policies
+The following conduct is prohibited:
 
-All the policies above, including the [Sexual misconduct and anti-harassment policy](sexual-misconduct-and-anti-harassment-policy.md), the [Policy on work-relevant romantic relationships](policy-on-work-relevant-romantic-relationships.md), the [Conflict of interest policy](conflict-of-interest-policy.md) and the [Code of conduct](../values-and-commitment/code-of-conduct.md), also cover participants in our workshops and events. Participants can use the same reporting channels described in those policies. We share this code in workshop invitations and sign-up forms.
+* sexual misconduct of any kind;
+* harassment or discrimination based on race or ethnic origin, nationality, gender, gender identity or expression, sexual orientation, disability, age, religion or belief, or any other protected characteristic;
+* intimidation, threats, or stalking;
+* sustained disruption of talks, sessions, or other activities; and
+* inappropriate photography or recording of attendees without their consent.
 
 ### Reporting
 
-To report a concern about this policy, see [Reporting](./#reporting) in our Policies introduction.
+If you experience or witness conduct that violates this Code of Conduct, please report it to:
+
+* the on-site contact for the workshop or event, named in the invitation and introduced at the start of the event; or
+* gemma@ersilia.io or ines@ersilia.io, or anonymously through our [anonymous reporting form.](https://forms.gle/n3RxFgEDqfTCc97e6).
+
+If your concern is about one of them or a trustee, or for more detail on how reports are handled, see [Reporting in our Policies introduction](https://ersilia.gitbook.io/ersilia-book/about-us/policies#reporting). All reports will be taken seriously and handled with appropriate confidentiality. Ersilia may take any action it deems appropriate in response to a violation, including warning the offender, expulsion from the event or venue, and/or banning from future events.
+
+### Non-retaliation
+
+Retaliation against anyone who reports a concern or participates in the resolution of a report is prohibited.
+
+### Other policies
+
+Ersilia's other policies, including the [Sexual misconduct and anti-harassment policy](sexual-misconduct-and-anti-harassment-policy.md), [Policy on work-relevant romantic relationships](policy-on-work-relevant-romantic-relationships.md), [Conflict of interest policy](conflict-of-interest-policy.md), and [Code of Conduct](../values-and-commitment/code-of-conduct.md) also cover participants in our workshops and events, who can use the same reporting channels. This Code of Conduct is linked in all our workshop invitations and sign-up forms
 
 <br>
