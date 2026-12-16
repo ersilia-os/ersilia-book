@@ -14,10 +14,10 @@ Once a year, the Executive Director, each trustee and anyone who can approve spe
 
 ### Manage
 
-Measures are proportionate to the conflict. A person with a conflict steps back from the related decision and does not try to influence it, and someone else takes the decision. Trustees with a material conflict leave both the discussion and the vote. The Board of Trustees reviews the reports, decides whether a conflict exists and which measures are needed, and keeps the records. The person involved in a conclict do not take part in the reviewing process of that conclict.
+Measures are proportionate to the conflict. A person with a conflict steps back from the related decision and does not try to influence it, and someone else takes the decision. Trustees with a material conflict leave both the discussion and the vote. The Board of Trustees reviews the reports, decides whether a conflict exists and which measures are needed, and keeps the records. The person involved in a conclict do not take part in the reviewing process of that conflict.
 
-### Report concerns
+### Reporting
 
-Anyone working with Ersilia can report a suspected conflict through the [anonymous form](https://forms.gle/n3RxFgEDqfTCc97e6). We do not tolerate retaliation against anyone who raises a concern in good faith. We share this policy at onboarding and once a year.
+To report a concern about this policy, see [Reporting](./#reporting) in our Policies introduction.
 
 <br>

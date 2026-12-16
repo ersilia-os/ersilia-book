@@ -11,6 +11,8 @@ This policy makes sure that romantic or sexual relationships connected to work, 
 
 We handle disclosures confidentially, sharing them only with those who need to know, and agree on measures with the people involved. These can include changing reporting lines so neither person supervises the other, moving decisions on evaluation, pay, hiring or funding to someone else, or stepping back from specific decisions.
 
-Disclosures and questions go to (gemma@ersilia.io). If Gemma is involved, contact the Programs & Partnership Manager (ines@ersilia.io).
+### Disclose a relationship
+
+To disclose a relationship, contact the references or use the anonymous form listed our [Policies introduction](./#reporting).
 
 <br>
