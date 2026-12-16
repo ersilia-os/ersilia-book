@@ -6,13 +6,14 @@ description: The policies that guide our work and data practices.
 
 This section sets out the policies that guide how we work, how we handle data and how we treat each other. They apply to everyone who works with Ersilia, including staff, trustees, interns, contractors and volunteers.
 
-* **Anti-harassment and sexual misconduct:** what is not allowed, how to report it and how we handle reports.
-* **Workplace relationships:** how we disclose and manage romantic or sexual relationships connected to work, especially where one person has power over the other.
-* **Conflict of interest:** how we disclose and manage personal, financial and other interests so they do not affect our decisions.
-* **Code of conduct:** the standards of behavior we expect across our community and events, including those for our Board of Trustees.
-* **Open standards and best practices:** the principles for keeping our work open, reproducible and accessible.
-* **AI Policy:** how we use artificial intelligence responsibly across all our activities.
-* **Privacy notice:** how we collect, use and protect personal data.
+* [**Code of conduct**](../values-and-commitment/code-of-conduct.md)**:** the standards of behavior we expect across our community and events, including those for our Board of Trustees.
+* [**Sexual misconduct and anti-harassment policy**](sexual-misconduct-and-anti-harassment-policy.md)**:** what is not allowed, how to report it and how we handle reports.
+* [**Policy on work-relevant romantic relationships**](policy-on-work-relevant-romantic-relationships.md)**:** how we disclose and manage romantic or sexual relationships connected to work, especially where one person has power over the other.
+* [**Conflict of interest policy**](conflict-of-interest-policy.md)**:** how we disclose and manage personal, financial and other interests so they do not affect our decisions.
+* [**Code of conduct for events and workshops**](code-of-conduct-for-events-and-workshops.md)**:** the behavior we expect at our workshops and events, and how participants can report concerns.
+* [**Open standards and best practices**](open-standards-and-best-practices.md)**:** the principles for keeping our work open, reproducible and accessible.
+* [**AI Policy**](ai-policy.md)**:** how we use artificial intelligence responsibly across all our activities.
+* [**Privacy notice**](ersilia-privacy-notice.md)**:** how we collect, use and protect personal data.
 
 We share these policies at onboarding and once a year. If any part of a policy conflicts with the law, the law applies.
 

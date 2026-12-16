@@ -1,5 +1,6 @@
 ---
 description: Contributor covenant of the Ersilia Open Source Initiative
+hidden: true
 ---
 
 # Code of conduct
