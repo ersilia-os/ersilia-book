@@ -23,7 +23,7 @@ If you experience or witness anything that goes against our policies, please rep
 
 ### Who to contact
 
-* **In most cases:** contact the Executive Director, or the Programs & Partnership Manager as an alternative.
+* **In most cases:** contact the Executive Director.
 * **If your concern involves the Executive Director:** contact the Programs & Partnership Manager.
 * **If your concern involves both of them:** contact Anna Homs, our independent trustee.
 * **If your concern involves a trustee:** contact Anna Homs or the trustees who are not involved, or use the [anonymous form](https://forms.gle/n3RxFgEDqfTCc97e6). Your identity will not be shared with the trustee concerned.
@@ -32,7 +32,7 @@ If you experience or witness anything that goes against our policies, please rep
 
 We take every report seriously and act promptly, impartially and fairly.
 
-1. **The Executive Director handles reports**, with the Programs & Partnership Manager as the alternative. If the Executive Director is involved, the Programs & Partnership Manager handles the report. If both are involved, the independent trustee handles it.
+1. **The Executive Director handles reports**. If the Executive Director is involved, the Programs & Partnership Manager handles the report. If both are involved, the independent trustee handles it.
 2. **The Board of Trustees reviews all reports in their regular meetings**. Any trustee involved in a report takes no part in reviewing it.
 3. **If no one at Ersilia can handle a report without a conflict of interest**, a qualified outside party, such as an HR professional or lawyer, investigates it.
 
