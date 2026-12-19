@@ -40,6 +40,6 @@ Ersilia will handle disclosures with sensitivity and appropriate confidentiality
 
 ### Point of contact
 
-Questions, disclosures, or concerns related to this policy go to the Executive Director (gemma@ersilia.io). If she is involved in the relationship or conflict, contact Anna Homs, independent trustee <mark style="background-color:red;">email</mark>. To report a concern, see [Reporting in our Policies introduction](https://ersilia.gitbook.io/ersilia-book/about-us/policies#reporting).
+Questions, disclosures, or concerns related to this policy go to the Executive Director (gemma@ersilia.io). If she is involved in the relationship or conflict, contact the Programs\&Partnership Manager (ines@ersilia.io). To report a concern, see [Reporting in our Policies introduction](https://ersilia.gitbook.io/ersilia-book/about-us/policies#reporting).
 
 <br>

@@ -38,14 +38,12 @@ The recusal or mitigation steps and the reasons for them will be documented in t
 
 ### Responsible party
 
-Anna Homs (<mark style="background-color:red;">email</mark>), independent trustee, is responsible for:
+The Executive Director ([gemma@ersilia.io](mailto:gemma@ersilia.io)) is responsible for the tasks below. If the Executive Director is involved, the Programs & Partnership Manager ([ines@ersilia.io](mailto:ines@ersilia.io)) takes on this role. If both are involved, Anna Homs, independent trustee <mark style="background-color:red;">email</mark>, takes on this role. Disclosures from trustees are reviewed by the independent trustee or, if she is involved, by the trustees who are not involved.
 
-1. Receiving and reviewing conflict of interest disclosures.
-2. Determining whether a conflict exists and what mitigation measures are appropriate.
-3. Maintaining records of disclosures, recusals, and related decisions; and
-4. Reporting annually to the Board of Trustees on conflict of interest matters.
-
-If she has a conflict herself, the trustees who are not involved take on this role.
+* Receiving and reviewing conflict of interest disclosures.
+* Determining whether a conflict exists and what mitigation measures are appropriate.
+* Maintaining records of disclosures, recusals, and related decisions.
+* Reporting annually to the Board of Trustees on conflict of interest matters.
 
 ### Anonymous reporting and anti-retaliation
 

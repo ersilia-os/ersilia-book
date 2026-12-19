@@ -23,7 +23,7 @@ The following conduct is prohibited:
 If you experience or witness conduct that violates this Code of Conduct, please report it to:
 
 * the on-site contact for the workshop or event, named in the invitation and introduced at the start of the event; or
-* gemma@ersilia.io or ines@ersilia.io, or anonymously through our [anonymous reporting form.](https://forms.gle/n3RxFgEDqfTCc97e6).
+* the Executive Director (gemma@ersilia.io) or the Programs & Partnership Manager (ines@ersilia.io), or anonymously through our [anonymous reporting form.](https://forms.gle/n3RxFgEDqfTCc97e6).
 
 If your concern is about one of them or a trustee, or for more detail on how reports are handled, see [Reporting in our Policies introduction](https://ersilia.gitbook.io/ersilia-book/about-us/policies#reporting). All reports will be taken seriously and handled with appropriate confidentiality. Ersilia may take any action it deems appropriate in response to a violation, including warning the offender, expulsion from the event or venue, and/or banning from future events.
 
