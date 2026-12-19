@@ -21,19 +21,22 @@ If you experience or witness anything that goes against our policies, please rep
 * **Anonymous reporting form:** [link](https://forms.gle/n3RxFgEDqfTCc97e6). Leave your contact details only if you want us to follow up with you.
 * **At in-person workshops and events:** the on-site contact named for each event and introduced to all participants.
 
-### Concerns about leadership or trustees
+### Who to contact
 
-If your concern is about the Executive Director, the Programs & Partnership Manager or a trustee, contact Anna Homs, our independent trustee. You can also report it to the trustees who are not involved or through the anonymous form. Your identity will not be shared with the person concerned.
+* **In most cases:** contact the Executive Director, or the Programs & Partnership Manager as an alternative.
+* **If your concern involves the Executive Director:** contact the Programs & Partnership Manager.
+* **If your concern involves both of them:** contact Anna Homs, our independent trustee.
+* **If your concern involves a trustee:** contact Anna Homs or the trustees who are not involved, or use the [anonymous form](https://forms.gle/n3RxFgEDqfTCc97e6). Your identity will not be shared with the trustee concerned.
 
 ### How we handle reports
 
 We take every report seriously and act promptly, impartially and fairly.
 
-* Reports are reviewed regularly by the Executive Director and the Programs & Partnership Manager, and discussed by the Board of Trustees. Anyone involved in a report takes no part in handling it.
-* The investigation is led by the Executive Director or the Programs & Partnership Manager. If either of them is involved, the independent trustee leads it instead.
-* Formal complaints about the Executive Director go to the Board of Trustees, and complaints about a trustee are handled by the trustees who are not involved.
-* If no one at Ersilia can handle a complaint without a conflict of interest, a qualified outside party, such as an HR professional or lawyer, investigates it.
-* The person concerned can give their side, and we tell both people the outcome. Information is shared only with those who need it.
+1. **The Executive Director handles reports**, with the Programs & Partnership Manager as the alternative. If the Executive Director is involved, the Programs & Partnership Manager handles the report. If both are involved, the independent trustee handles it.
+2. **The Board of Trustees reviews all reports in their regular meetings**. Any trustee involved in a report takes no part in reviewing it.
+3. **If no one at Ersilia can handle a report without a conflict of interest**, a qualified outside party, such as an HR professional or lawyer, investigates it.
+
+Once a report has been reviewed, we speak with the person concerned where needed, without revealing the identity of the person who reported it. We then decide on any measures in line with our [policies](./) and with Catalan and Spanish law. We let both people know the outcome, sharing only what is appropriate.
 
 ### No retaliation
 
