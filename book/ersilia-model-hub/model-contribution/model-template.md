@@ -23,7 +23,7 @@ eosXXXX/
         │   ├── run_input.csv
         │   └── run_output.csv
         └── fit/          # stored with eosvc
-            └── training_data/  # the training data and its licence
+            └── training_data/  # training_data.json, README.md and data/
 ```
 
 ## How a model repository is created
@@ -245,31 +245,147 @@ If `model/checkpoints/` stays in Git, `access.json` lists only `fit`, and `.giti
 
 Every model keeps a record of the data it was trained on in `model/framework/fit/training_data/`, stored with eosvc. The record says what the data is and under which licence, or why there is none. A model with no training step, such as a descriptor calculator, also has a record, which says so.
 
-| File | When | Content |
-|---|---|---|
-| `README.md` | always | the record, in plain words: data, licence, files, caveats and the decisions taken |
-| `training_data.json` | always | the facts the record is built from |
-| `<output>.csv` | Annotation, data stored | the training data of one output column, with two columns, `smiles` and `value` |
-| `<name>.csv` | Representation or Sampling, data stored | the library or sample the model was fitted on or draws from |
-| `manifest.csv` | any data stored | one row per data file: number of rows, source and licence |
-| `coverage.csv` | Annotation | one row per output column: its file, or why it has none |
-| `provenance.csv` | Representation or Sampling | one row per dataset the model depends on, stored or not |
+{% hint style="warning" %}
+This layout is being tested on a few models before it applies to all of them. Records made before it keep `manifest.csv`, `coverage.csv` and `provenance.csv`; a record without `manifest.csv` follows this layout.
+{% endhint %}
 
-Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold. For an Annotation model, store the training split; name any test set in the README, so nobody takes it for training data. For a Representation or Sampling model, store the data specific to the model, and record a public dataset, such as ChEMBL or GuacaMol, as a link with its version and size.
+```
+training_data/
+├── training_data.json   # the record: every fact, in one file
+├── README.md            # generated from training_data.json; don't edit it
+└── data/                # only when data is stored
+    └── <file>.csv
+```
 
-The README gives the record one status:
+`training_data.json` holds the facts about the whole record and two lists:
+
+* `endpoints`, for an Annotation model: exactly one entry per output column of `run_columns.csv`, in the same order. An output with no data still has an entry, which says why.
+* `libraries`: one entry per dataset the model depends on, such as a pretraining corpus, a fine-tuning set, a reference set, or a library it searches or draws fragments from. Representation and Sampling models list their data here; a model with no data dependency, such as a fingerprint calculator, has one entry with the status `none` that says what it computes. An Annotation model lists here any table that trained several outputs at once and belongs to none of them.
+
+A key that doesn't apply to an entry is left out, not written as `null`. A count that applies but is zero is written as `0`.
+
+### Data files
+
+`data/` holds one file per endpoint, with two columns, `smiles` and `value`. The values are the labels the model was trained on, in their final format: `0`/`1` for a binary or binarised output, a number for a regression output. Several endpoints can share one file when an output has no labels of its own, for example an uncertainty or applicability-domain column that comes from the same fit as a trained output. A library that is stored has its own file.
+
+Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold. For an Annotation model, store the training split when it can be rebuilt exactly, and name any test set in the entry's `note`, so nobody takes it for training data. For a Representation or Sampling model, store the data specific to the model, and record a public dataset, such as ChEMBL or GuacaMol, as a pointer with its version, size and address.
+
+### The record
+
+| Key | Content |
+|---|---|
+| `eos_id`, `slug`, `task`, `subtask` | as in `metadata.yml` |
+| `status` | the status of the record (table below) |
+| `caveat` | the one warning a user should read first, in 300 characters or fewer; details go in the entry keys |
+| `licence_note` | free text on the licence, such as the origins of the structures; the licence values are in each entry |
+| `label_origin` | where the labels come from: `measured`, `predicted`, `computed`, `vote`, `membership`, `proxy`, or `none` for data without labels |
+| `negatives` | where the negatives come from: `measured`, `borrowed`, `synthetic`, `unlabelled`, `none` |
+| `training_subset` | which rows trained the weights: `full`, `train_split`, `public_only`, or `superset` (the stored file has more rows than the model was trained on), with `n_trained` when it isn't `full`; `none` when no data is stored |
+| `data_match` | whether the stored data is the data the model saw: `exact`, `close` (same source, another version or cleaning), `stand_in` (a substitute), `not_reproduced` (it doesn't reproduce the paper); `none` when no data is stored |
+| `approvals` | one item per decision confirmed when the record was made: `gate` (data, mapping, licence, bucket, upload), `decision`, `by`, `date`, `note` |
+
+`label_origin`, `negatives`, `training_subset` and `data_match` are written in every record, also when they hold the usual value.
 
 | Status | Meaning |
 |---|---|
 | `extracted` | the training data is stored |
 | `partial` | some data is stored, the rest is recorded without a file |
-| `pointers_only` | public datasets recorded as links; nothing stored |
+| `pointers_only` | public datasets recorded as pointers; nothing stored |
 | `no_training_set` | the model is rule-based or deterministic; nothing was fitted |
 | `unreleased` | the model was fitted on data the authors never published |
 | `confidential` | the owner of the data withholds it |
 | `shape_mismatch` | the model's task isn't one value per molecule |
 
-The licence recorded is the licence of the **data**, never the licence of the model's code. Data keeps the terms of the database it comes from, even when it was downloaded from a GitHub repository under another licence: ChEMBL data is `CC-BY-SA-3.0`. Each licence comes with the address where it was read. If no terms can be found, record `NOASSERTION`, which means that nothing could be established, not that reuse is allowed.
+### Endpoints
+
+Every endpoint has `name` (the output column) and `status`. The other keys depend on the status:
+
+| Status | Meaning | Required keys |
+|---|---|---|
+| `extracted` | the output's training data is stored | `file`, `n_rows`, `label_type`, `n_excluded`, `n_dropped`, `source`, licence keys |
+| `renamed` | stored; the output column has another name in the source | as `extracted`, and `source_key` |
+| `shared_fit` | several outputs were fitted together on one table | `file`, licence keys |
+| `derived`, `auxiliary` | the output has no labels of its own (a count, an uncertainty, a domain score) | `reason_code`; `file` of the trained output it comes from, if any, with its licence keys |
+| `no_training_set` | the output is a formula or a rule | `reason_code` |
+| `unreleased`, `confidential`, `missing`, `shape_mismatch` | no data stored | `reason_code`, `reason` |
+
+| Key | Content |
+|---|---|
+| `file` | the path of the data file, under `data/` |
+| `n_rows`, `n_positives` | rows in the file; class-1 rows, for binary data only |
+| `label_type` | `binary` (the source publishes 0/1), `binarised` (a cut was applied to continuous values), `continuous`, `multiclass` |
+| `label_rule` | the cut or the class definition, for example `viability < 90% at 10 uM` |
+| `cut_chosen_by` | for `binarised` data: `authors` or `ersilia` chose the cut, or `unknown` |
+| `n_excluded` | empty cells of a sparse multi-task table, which are not stored |
+| `n_dropped` | rows the source marks as unmeasured, and duplicates |
+| `n_unparseable_smiles` | SMILES that RDKit can't read; kept in the file, and the count depends on the RDKit version |
+| `source`, `source_key` | the exact file the data was copied from; the column, assay or dataset inside it |
+| `dataset_url` | the page of the dataset, when it differs from `source` |
+| `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`) and the explanation |
+| `copied_from` | the `eos` identifier of a model whose record this entry repeats |
+| `evidence`, `confidence`, `note` | where the facts were read, `high` or `medium`, and anything else |
+
+### Libraries
+
+Every library has `name`, `status`, `dataset_role` and `dataset` (its name and version, such as ChEMBL 24). `dataset_role` is one of `self-supervised-pretraining`, `supervised-pretraining`, `fine-tuning`, `reference-set`, `search-library`, `generative-training`, `fragment-library`, or `none` for a model with no data dependency, such as a fingerprint calculator.
+
+| Status | Meaning | Required keys |
+|---|---|---|
+| `stored` | the data is in `data/` | `file`, `n_rows`, `source`, licence keys; `dataset_url` when the dataset has its own page |
+| `pointer` | recorded, not stored | `dataset_url` (where to get the data), `reason_code`, licence keys |
+| `none`, `unreleased`, `confidential` | no data to record or store | `reason_code` |
+
+### Licence
+
+{% hint style="info" %}
+The licence rules are under review and may change before this layout applies to all models.
+{% endhint %}
+
+Each endpoint and library with data, stored or a pointer, has its own licence keys:
+
+* `data_license`: an SPDX identifier, a `LicenseRef-` name, or `NOASSERTION`;
+* `data_license_source`: the address where the licence was read, for every licence other than `NOASSERTION`;
+* `data_license_basis`: where the licence comes from: `database-terms`, `paper-license`, `deposit-metadata`, `repo-license`, `inferred` or `unrecorded`.
+
+An entry with no data, such as an output that is a formula or a library with the status `none`, has no licence keys.
+
+The licence recorded is the licence of the **data**, never the licence of the model's code. Data keeps the terms of the database it comes from, even when it was downloaded from a GitHub repository under another licence: ChEMBL data is `CC-BY-SA-3.0`. A paper deposit with new labels on public structures takes the deposit's or the paper's licence, and `licence_note` names the origins of the structures. If no terms can be found, record `NOASSERTION`, which means that nothing could be established, not that reuse is allowed.
+
+### Example
+
+An Annotation model with one output, from the record of `eos42ez` (shortened):
+
+```json
+{
+  "eos_id": "eos42ez",
+  "status": "extracted",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "licence_note": "Wong et al. generated the screens and released them under MIT on GitHub and Zenodo.",
+  "endpoints": [
+    {
+      "name": "cytotoxicity_hepg2",
+      "status": "extracted",
+      "file": "data/cytotoxicity_hepg2.csv",
+      "n_rows": 39312,
+      "n_positives": 3341,
+      "label_type": "binary",
+      "label_rule": "viability < 90% at 10 uM",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "source": "https://github.com/felixjwong/antibioticsai/blob/main/final_checkpoints/datasets.xlsx",
+      "source_key": "sheet HepG2 cytotoxicity",
+      "data_license": "MIT",
+      "data_license_source": "https://doi.org/10.5281/zenodo.10095879",
+      "data_license_basis": "deposit-metadata"
+    }
+  ]
+}
+```
+
+### Bucket
 
 The folder goes to the public bucket (`"fit": "public"`), including non-commercial data and data with no licence found, which are flagged in the pull request. It goes to the private bucket only if it stores proprietary data or confidential data from a partner. Proprietary data that is already public, for example in `model/checkpoints/`, stays public, and the record says why.
 
