@@ -266,7 +266,7 @@ A key that doesn't apply to an entry is left out, not written as `null`. A count
 
 ### Data files
 
-`data/` holds one file per endpoint, with two columns, `smiles` and `value`. The values are the labels the model was trained on, in their final format: `0`/`1` for a binary or binarised output, a number for a regression output. Several endpoints can share one file when an output has no labels of its own, for example an uncertainty or applicability-domain column that comes from the same fit as a trained output. A library that is stored has its own file.
+`data/` holds one file per endpoint, with two columns, `smiles` and `value`. The values are the labels the model was trained on, in their final format: `0`/`1` for a binary or binarised output, a number for a regression output. Several endpoints can share one file when an output has no labels of its own, for example an uncertainty or applicability-domain column that comes from the same fit as a trained output. A library that is stored has its own file, which keeps the columns of its source with `smiles` first.
 
 Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold. For an Annotation model, store the training split when it can be rebuilt exactly, and name any test set in the entry's `note`, so nobody takes it for training data. For a Representation or Sampling model, store the data specific to the model, and record a public dataset, such as ChEMBL or GuacaMol, as a pointer with its version, size and address.
 
@@ -279,12 +279,12 @@ Keep the data as published: don't re-standardize the molecules, change the split
 | `caveat` | the one warning a user should read first, in 300 characters or fewer; details go in the entry keys |
 | `licence_note` | free text on the licence, such as the origins of the structures; the licence values are in each entry |
 | `label_origin` | where the labels come from: `measured`, `predicted`, `computed`, `vote`, `membership`, `proxy`, or `none` for data without labels |
-| `negatives` | where the negatives come from: `measured`, `borrowed`, `synthetic`, `unlabelled`, `none` |
+| `negatives` | where the negatives come from: `measured`, `borrowed`, `synthetic`, `unlabelled`, or `none` (regression data, or data without labels) |
 | `training_subset` | which rows trained the weights: `full`, `train_split`, `public_only`, or `superset` (the stored file has more rows than the model was trained on), with `n_trained` when it isn't `full`; `none` when no data is stored |
 | `data_match` | whether the stored data is the data the model saw: `exact`, `close` (same source, another version or cleaning), `stand_in` (a substitute), `not_reproduced` (it doesn't reproduce the paper); `none` when no data is stored |
 | `approvals` | one item per decision confirmed when the record was made: `gate` (data, mapping, licence, bucket, upload), `decision`, `by`, `date`, `note` |
 
-`label_origin`, `negatives`, `training_subset` and `data_match` are written in every record, also when they hold the usual value.
+`label_origin`, `negatives`, `training_subset` and `data_match` are written in every record, also when they hold the usual value. They describe the final training step; a library whose data differs, such as a pretraining set with predicted labels, carries its own values of these keys.
 
 | Status | Meaning |
 |---|---|
@@ -314,15 +314,16 @@ Every endpoint has `name` (the output column) and `status`. The other keys depen
 | `file` | the path of the data file, under `data/` |
 | `n_rows`, `n_positives` | rows in the file; class-1 rows, for binary data only |
 | `label_type` | `binary` (the source publishes 0/1), `binarised` (a cut was applied to continuous values), `continuous`, `multiclass` |
-| `label_rule` | the cut or the class definition, for example `viability < 90% at 10 uM` |
+| `label_rule` | the cut or the class definition, for example `viability < 90% at 10 uM`; for continuous values, the quantity and unit, for example `logS, log10(mol/L)` |
 | `cut_chosen_by` | for `binarised` data: `authors` or `ersilia` chose the cut, or `unknown` |
 | `n_excluded` | empty cells of a sparse multi-task table, which are not stored |
-| `n_dropped` | rows the source marks as unmeasured, and duplicates |
+| `n_dropped` | rows removed while building the labels: rows the source marks as unmeasured, duplicates, and rows between two cut-offs |
 | `n_unparseable_smiles` | SMILES that RDKit can't read; kept in the file, and the count depends on the RDKit version |
 | `source`, `source_key` | the exact file the data was copied from; the column, assay or dataset inside it |
 | `dataset_url` | the page of the dataset, when it differs from `source` |
-| `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`) and the explanation |
+| `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`, `not_yet_stored`) and the explanation |
 | `copied_from` | the `eos` identifier of a model whose record this entry repeats |
+| `former_name` | the earlier name of an output that was renamed |
 | `evidence`, `confidence`, `note` | where the facts were read, `high` or `medium`, and anything else |
 
 ### Libraries
