@@ -284,7 +284,7 @@ Keep the data as published: don't re-standardize the molecules, change the split
 | `data_match` | whether the stored data is the data the model saw: `exact`, `close` (same source, another version or cleaning), `stand_in` (a substitute), `not_reproduced` (it doesn't reproduce the paper); `none` when no data is stored |
 | `approvals` | one item per decision confirmed when the record was made: `gate` (data, mapping, licence, bucket, upload), `decision`, `by`, `date`, `note` |
 
-`label_origin`, `negatives`, `training_subset` and `data_match` are written in every record, also when they hold the usual value. They describe the final training step; a library whose data differs, such as a pretraining set with predicted labels, carries its own values of these keys.
+`label_origin`, `negatives`, `training_subset` and `data_match` are written in every record, also when they hold the usual value. They describe the final training step; a library whose data differs, such as a pretraining set with predicted labels, carries its own values of these keys. An endpoint may carry its own `negatives` and `data_match` when it differs from the record, for example the regression outputs of a model that also has classifiers.
 
 | Status | Meaning |
 |---|---|
@@ -321,14 +321,15 @@ Every endpoint has `name` (the output column) and `status`. The other keys depen
 | `n_unparseable_smiles` | SMILES that RDKit can't read; kept in the file, and the count depends on the RDKit version |
 | `source`, `source_key` | the exact file the data was copied from; the column, assay or dataset inside it |
 | `dataset_url` | the page of the dataset, when it differs from `source` |
-| `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`, `not_yet_stored`) and the explanation |
+| `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`, `not_yet_stored`, `domain` for an applicability-domain score) and the explanation |
 | `copied_from` | the `eos` identifier of a model whose record this entry repeats |
 | `former_name` | the earlier name of an output that was renamed |
+| `negatives`, `data_match` | only when the endpoint differs from the record value |
 | `evidence`, `confidence`, `note` | where the facts were read, `high` or `medium`, and anything else |
 
 ### Libraries
 
-Every library has `name`, `status`, `dataset_role` and `dataset` (its name and version, such as ChEMBL 24). `dataset_role` is one of `self-supervised-pretraining`, `supervised-pretraining`, `fine-tuning`, `reference-set`, `search-library`, `generative-training`, `fragment-library`, or `none` for a model with no data dependency, such as a fingerprint calculator.
+Every library has `name`, `status`, `dataset_role` and `dataset` (its name and version, such as ChEMBL 24). `dataset_role` is one of `self-supervised-pretraining`, `supervised-pretraining`, `fine-tuning`, `reference-set`, `search-library`, `generative-training`, `fragment-library`, `input-model` (the data of a separate model whose prediction is an input of this one), or `none` for a model with no data dependency, such as a fingerprint calculator.
 
 | Status | Meaning | Required keys |
 |---|---|---|
