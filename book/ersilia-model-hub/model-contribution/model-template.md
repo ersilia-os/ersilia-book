@@ -314,7 +314,7 @@ Every endpoint has `name` (the output column) and `status`. The other keys depen
 | `file` | the path of the data file, under `data/` |
 | `n_rows`, `n_positives` | rows in the file; class-1 rows, for binary data only |
 | `label_type` | `binary` (the source publishes 0/1), `binarised` (a cut was applied to continuous values), `continuous`, `multiclass` |
-| `label_rule` | the cut or the class definition, for example `viability < 90% at 10 uM`; for continuous values, the quantity and unit, for example `logS, log10(mol/L)` |
+| `label_rule` | the cut or the class definition, for example `viability < 90% at 10 uM`; for continuous values, the quantity and unit, for example `logS, log10(mol/L)`. Look for the unit in the paper's tables and methods as well as the column names; if no source gives one, say `unit not given in the paper` |
 | `cut_chosen_by` | for `binarised` data: `authors` or `ersilia` chose the cut, or `unknown` |
 | `n_excluded` | empty cells of a sparse multi-task table, which are not stored |
 | `n_dropped` | rows removed while building the labels: rows the source marks as unmeasured, duplicates, and rows between two cut-offs |
