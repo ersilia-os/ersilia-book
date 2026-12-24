@@ -329,7 +329,7 @@ Every endpoint has `name` (the output column) and `status`. The other keys depen
 
 ### Libraries
 
-Every library has `name`, `status`, `dataset_role` and `dataset` (its name and version, such as ChEMBL 24). `dataset_role` is one of `self-supervised-pretraining`, `supervised-pretraining`, `fine-tuning`, `reference-set`, `search-library`, `generative-training`, `fragment-library`, `input-model` (the data of a separate model whose prediction is an input of this one), or `none` for a model with no data dependency, such as a fingerprint calculator.
+Every library has `name`, `status`, `dataset_role` and `dataset` (its name and version, such as ChEMBL 24). `dataset_role` is one of `self-supervised-pretraining`, `supervised-pretraining`, `fine-tuning`, `reference-set`, `search-library`, `generative-training`, `fragment-library`, `input-model` (the data of a separate model whose prediction is an input of this one), or `none` for a model with no data dependency, such as a fingerprint calculator. Pretraining is `self-supervised-pretraining` when the model learns at least partly from the molecules themselves, for example by restoring masked atoms, even if it also learns computed values. It is `supervised-pretraining` when the model learns only from labels, whether measured, computed or predicted.
 
 | Status | Meaning | Required keys |
 |---|---|---|
