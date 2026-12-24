@@ -321,7 +321,7 @@ Every endpoint has `name` (the output column) and `status`. The other keys depen
 | `n_unparseable_smiles` | SMILES that RDKit can't read; kept in the file, and the count depends on the RDKit version |
 | `source`, `source_key` | the exact file the data was copied from; the column, assay or dataset inside it |
 | `dataset_url` | the page of the dataset, when it differs from `source` |
-| `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`, `not_yet_stored`, `domain` for an applicability-domain score) and the explanation |
+| `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`, `not_yet_stored`, `public_dataset` for a public library that is linked, `domain` for an applicability-domain score) and the explanation |
 | `copied_from` | the `eos` identifier of a model whose record this entry repeats |
 | `former_name` | the earlier name of an output that was renamed |
 | `negatives`, `data_match` | only when the endpoint differs from the record value |
@@ -336,6 +336,13 @@ Every library has `name`, `status`, `dataset_role` and `dataset` (its name and v
 | `stored` | the data is in `data/` | `file`, `n_rows`, `source`, licence keys; `dataset_url` when the dataset has its own page |
 | `pointer` | recorded, not stored | `dataset_url` (where to get the data), `reason_code`, licence keys |
 | `none`, `unreleased`, `confidential` | no data to record or store | `reason_code` |
+
+Which `reason_code` a linked library gets:
+
+* `too_large`: more than 5 million molecules, or more than 5 GB. It wins when `public_dataset` also fits.
+* `public_dataset`: any other public dataset that is linked instead of stored. It is only for libraries: the data that directly trained an Annotation model is stored.
+
+When a model was trained on a cleaned copy of a whole public database and the authors never published their list, record a `pointer` to the database and say so in `caveat`. A sample that can't be rebuilt is `unreleased`.
 
 ### Licence
 
