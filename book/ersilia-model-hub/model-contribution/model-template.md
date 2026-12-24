@@ -340,7 +340,7 @@ Every library has `name`, `status`, `dataset_role` and `dataset` (its name and v
 Which `reason_code` a linked library gets:
 
 * `too_large`: more than 5 million molecules, or more than 5 GB. It wins when `public_dataset` also fits.
-* `public_dataset`: any other public dataset that is linked instead of stored. It is only for libraries: the data that directly trained an Annotation model is stored.
+* `public_dataset`: any other public dataset that is linked instead of stored. It is only for libraries: the data that directly trained an Annotation model is always stored when it can be retrieved, whatever its size.
 
 When a model was trained on a cleaned copy of a whole public database and the authors never published their list, record a `pointer` to the database and say so in `caveat`. A sample that can't be rebuilt is `unreleased`.
 
