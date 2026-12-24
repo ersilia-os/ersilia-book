@@ -337,12 +337,14 @@ Every library has `name`, `status`, `dataset_role` and `dataset` (its name and v
 | `pointer` | recorded, not stored | `dataset_url` (where to get the data), `reason_code`, licence keys |
 | `none`, `unreleased`, `confidential` | no data to record or store | `reason_code` |
 
-Which `reason_code` a linked library gets:
+Which `reason_code` a linked library gets, in this order when more than one fits:
 
+* `remote_service`: the model searches the library on a live server when it runs. If the library is also a public file, link the file and say so in `reason`.
+* `not_released`: the authors never published their exact list, for example their cleaned copy of a public database. The link goes to that database.
 * `too_large`: the library really can't be stored, decided case by case. `reason` always gives the size.
 * `public_dataset`: any other public dataset that is linked instead of stored. It is only for libraries: the data that directly trained an Annotation model is always stored when it can be retrieved, whatever its size.
 
-When a model was trained on a cleaned copy of a whole public database and the authors never published their list, record a `pointer` to the database and say so in `caveat`. A sample that can't be rebuilt is `unreleased`.
+When a model was trained on a cleaned copy of a whole public database and the authors never published their list, record a `pointer` to the database, with `reason_code` `not_released`, and say so in `caveat`. A sample that can't be rebuilt is `unreleased`.
 
 For a library that isn't stored, `training_subset` and `data_match` are `none`; how the model used the data goes in `note`.
 
