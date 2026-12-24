@@ -87,8 +87,8 @@ Every model keeps a record of the data it was trained on in `model/framework/fit
 
 What the record contains depends on the model type:
 
-* **Annotation**: one file per output column of `run_columns.csv`, named after the column, with two columns, `smiles` and `value`. Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold.
-* **Representation** and **Sampling**: one entry per dataset the model depends on, such as the corpus it was pretrained on, the library it searches or the fragments it uses. Data specific to the model is stored; a public dataset, such as ChEMBL or GuacaMol, is recorded as a link with its version and size.
+* **Annotation**: one entry per output column of `run_columns.csv` in `training_data.json`, with its training data in `data/`, in two columns, `smiles` and `value`. Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold.
+* **Representation** and **Sampling**: one entry per dataset the model depends on, such as the corpus it was pretrained on, the library it searches or the fragments it uses. Data specific to the model is stored; a public dataset, such as ChEMBL or GuacaMol, is recorded as a pointer with its version, size and address.
 
 Record the licence of the **data**, not the licence of the model's code. Data keeps the terms of the database it comes from: ChEMBL data is `CC-BY-SA-3.0` even when it sits in a repository under the MIT license. If no licence can be found, record `NOASSERTION` rather than a guess. Non-commercial data and data without a licence are stored too, and are flagged for the reviewer.
 
@@ -186,7 +186,7 @@ hades_score,float,high,Probability that the molecule resembles an approved oral 
 
 The direction is `high` because a higher score means a closer resemblance to an approved oral drug. The dependencies are pinned to exact versions because a new version of a library can change the results without any error.
 
-**Record the training data.** `/model-incorporation-code` found the authors' training table in the HADES repository: 8,106 molecules, of which 1,488 are approved oral drugs (label `1`) and the rest are non-drugs from ChEMBL, ZINC and GDB (label `0`). It stored them as `hades_score.csv`, named after the output column. The repository is under the MIT license, but part of the data comes from ChEMBL, so the licence of the data is `MIT AND CC-BY-SA-3.0`. A note in the record says the released model was trained on 6,484 of these rows, the authors' training split. Everything is public, so the record went to the public bucket.
+**Record the training data.** `/model-incorporation-code` found the authors' training table in the HADES repository: 8,106 molecules, of which 1,488 are approved oral drugs (label `1`) and the rest are non-drugs from ChEMBL, ZINC and GDB (label `0`). It stored them as `data/hades_score.csv`, the entry of the output column `hades_score`. The repository is under the MIT license, but part of the data comes from ChEMBL, so the licence of the data is `MIT AND CC-BY-SA-3.0`. The record says the released model was trained on 6,484 of these rows, the authors' training split (`training_subset` is `superset`, `n_trained` is 6,484). Everything is public, so the record went to the public bucket.
 
 **Test the model.** `/ersilia-model-test` runs `ersilia test --shallow`, which runs the model on the example molecules and checks the files, the metadata and the consistency of the outputs. `/model-fixing` applies the fixes if a check fails. For HADES, every check passed.
 
