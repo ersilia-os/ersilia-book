@@ -350,9 +350,10 @@ When a model was trained on a cleaned copy of a whole public database and the au
 
 For a library that isn't stored, `training_subset` and `data_match` are `none`; how the model used the data goes in `note`.
 
-Two things get no entry of their own:
+Three things get no entry of their own:
 
 * **A network used only to compute descriptors**, such as CheMeleon or CLAMP in a LazyQSAR model. Name it in the endpoint's `note` with its model ID, for example "Descriptors: CheMeleon (`eos9o72`)". If the network was trained further for the model, as in fine-tuning, its pretraining set is listed in `libraries`.
+* **The data behind a descriptor that is only an input**, such as the Novartis compounds behind the `rdkit_2d_normalized` scaling. Name it in `note`, once per model and not on every output; in a GROVER model, in the `note` of the pretraining library. If the descriptor is an output of the model, its data is listed in `libraries`, as in `eos7w6n` and `eos9ei3`.
 * **The 50,000 reference molecules** that Ersilia's own models use to turn a score into a rank: they trained nothing.
 
 ### Licence
