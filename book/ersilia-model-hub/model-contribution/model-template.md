@@ -270,6 +270,8 @@ A key that doesn't apply to an entry is left out, not written as `null`. A count
 
 Keep the data as published: don't re-standardize the molecules, change the split or choose a new threshold. For an Annotation model, store the training split when it can be rebuilt exactly, and name any test set in the entry's `note`, so nobody takes it for training data. For a Representation or Sampling model, store the data specific to the model, and record a public dataset, such as ChEMBL or GuacaMol, as a pointer with its version, size and address.
 
+The record always describes the current weights of the model. A pull request that retrains the model on other data also updates the record and replaces the data files; no old versions are kept. When the stored data belongs to an earlier version of the model, `caveat` says so.
+
 ### The record
 
 | Key | Content |
@@ -347,6 +349,11 @@ Which `reason_code` a linked library gets, in this order when more than one fits
 When a model was trained on a cleaned copy of a whole public database and the authors never published their list, record a `pointer` to the database, with `reason_code` `not_released`, and say so in `caveat`. A sample that can't be rebuilt is `unreleased`.
 
 For a library that isn't stored, `training_subset` and `data_match` are `none`; how the model used the data goes in `note`.
+
+Two things get no entry of their own:
+
+* **A network used only to compute descriptors**, such as CheMeleon or CLAMP in a LazyQSAR model. Name it in the endpoint's `note` with its model ID, for example "Descriptors: CheMeleon (`eos9o72`)". If the network was trained further for the model, as in fine-tuning, its pretraining set is listed in `libraries`.
+* **The 50,000 reference molecules** that Ersilia's own models use to turn a score into a rank: they trained nothing.
 
 ### Licence
 
