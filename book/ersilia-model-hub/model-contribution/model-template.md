@@ -342,7 +342,7 @@ Every library has `name`, `status`, `dataset_role` and `dataset` (its name and v
 Which `reason_code` a linked library gets, in this order when more than one fits:
 
 * `remote_service`: the model searches the library on a live server when it runs. If the library is also a public file, link the file and say so in `reason`.
-* `not_released`: the authors never published their exact list, for example their cleaned copy of a public database. The link goes to that database.
+* `not_released`: the authors never published their exact list, for example their cleaned copy of a public database, or the release they used is no longer online. The link goes to that database, in its current release.
 * `too_large`: the library really can't be stored, decided case by case. `reason` always gives the size.
 * `public_dataset`: any other public dataset that is linked instead of stored. It is only for libraries: the data that directly trained an Annotation model is always stored when it can be retrieved, whatever its size.
 
