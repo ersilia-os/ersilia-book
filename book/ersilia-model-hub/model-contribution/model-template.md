@@ -348,7 +348,7 @@ Which `reason_code` a linked library gets, in this order when more than one fits
 
 When a model was trained on a cleaned copy of a whole public database and the authors never published their list, record a `pointer` to the database, with `reason_code` `not_released`, and say so in `caveat`. A sample that can't be rebuilt is `unreleased`.
 
-For a library that isn't stored, `training_subset` and `data_match` are `none`; how the model used the data goes in `note`.
+For a library that isn't stored, `training_subset` and `data_match` are `none`; how the model used the data goes in `note`. When only a search or fragment library is stored and the training data isn't, the record says `none` for both keys, and the stored library carries its own values.
 
 Three things get no entry of their own:
 
