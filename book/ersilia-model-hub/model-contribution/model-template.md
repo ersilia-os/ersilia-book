@@ -286,7 +286,7 @@ The record always describes the current weights of the model. A pull request tha
 | `data_match` | whether the stored data is the data the model saw: `exact`, `close` (same source, another version or cleaning), `stand_in` (a substitute), `not_reproduced` (it doesn't reproduce the paper); `none` when no data is stored |
 | `approvals` | one item per decision confirmed when the record was made: `gate` (data, mapping, licence, bucket, upload), `decision`, `by`, `date`, `note` |
 
-`label_origin`, `negatives`, `training_subset` and `data_match` are written in every record, also when they hold the usual value. They describe the final training step; a library whose data differs, such as a pretraining set with predicted labels, carries its own values of these keys. An endpoint may carry its own `negatives` and `data_match` when it differs from the record, for example the regression outputs of a model that also has classifiers.
+`label_origin`, `negatives`, `training_subset` and `data_match` are written in every record, also when they hold the usual value. They describe the final training step; a library whose data differs, such as a pretraining set with predicted labels, carries its own values of these keys. An endpoint may carry its own `negatives`, `training_subset` and `data_match` when it differs from the record, for example the regression outputs of a model that also has classifiers.
 
 | Status | Meaning |
 |---|---|
@@ -317,7 +317,7 @@ Every endpoint has `name` (the output column) and `status`. The other keys depen
 | `n_rows`, `n_positives` | rows in the file; class-1 rows, for binary data only |
 | `label_type` | `binary` (the source publishes 0/1), `binarised` (a cut was applied to continuous values), `continuous`, `multiclass` |
 | `label_rule` | the cut or the class definition, for example `viability < 90% at 10 uM`; for continuous values, the quantity and unit, for example `logS, log10(mol/L)`. Look for the unit in the paper's tables and methods as well as the column names; if no source gives one, say `unit not given in the paper` |
-| `cut_chosen_by` | for `binarised` data: `authors` or `ersilia` chose the cut, or `unknown` |
+| `cut_chosen_by` | for `binarised` data, and for `multiclass` data made by cutting continuous values: `authors` or `ersilia` chose the cuts, or `unknown` |
 | `n_excluded` | empty cells of a sparse multi-task table, which are not stored |
 | `n_dropped` | rows lost while building the labels: rows the source marks as unmeasured, repeats that were deleted, and rows between two cut-offs. A repeat that was averaged or combined with another row is not counted |
 | `n_unparseable_smiles` | SMILES that RDKit can't read; kept in the file, and the count depends on the RDKit version |
@@ -326,7 +326,7 @@ Every endpoint has `name` (the output column) and `status`. The other keys depen
 | `reason_code`, `reason` | why there is no own file: a short code (`formula`, `rules`, `derived`, `uncertainty`, `too_large`, `remote_service`, `not_released`, `commercial`, `confidential`, `aggregate`, `in_checkpoints`, `not_yet_stored`, `public_dataset` for a public library that is linked, `domain` for an applicability-domain score) and the explanation |
 | `copied_from` | the `eos` identifier of a model whose record this entry repeats |
 | `former_name` | the earlier name of an output that was renamed |
-| `negatives`, `data_match` | only when the endpoint differs from the record value |
+| `negatives`, `training_subset`, `data_match` | only when the endpoint differs from the record value |
 | `evidence`, `confidence`, `note` | where the facts were read, `high` or `medium`, and anything else |
 
 ### Libraries
